@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Home</title>
+        <style>
+            .text {
+                margin-top: 200px; 
+                margin-left: 30px; 
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            p {
+                font-size: 20px;
+                max-width: 650px;
+                line-height: 1.5;
+            }
+            button{
+                width: 150px;
+                height: 40px;
+                margin-left: 35px;
+                cursor:pointer;
+            }
+            #login{
+                display:none;
+                border:1px solid rgb(204, 46, 46);
+                width: fit-content;
+                height:fit-content;
+                padding: 20px;
+                background-color: rgb(239, 251, 247);
+                color:black;
+                border-radius: 5px;
+                box-shadow: 30px;
+                position:fixed;
+                top:28%;
+                left:60%;
+                opacity: 90%;
+            }
+            input{
+                width: 300px;
+                height: 30px;
+                box-shadow: 2px;
+                border-radius: 5px;
+            }
+            input:hover{
+                background-color: aqua;
+            }
+            #welcome{
+                position : fixed;
+                top : 5%;
+                left : 35%;
+                color: beige;
+            }
+        </style>
+    </head>
+    <body style="background-color: rgb(25, 157, 157); color: white;">
+        <div id="welcome">
+            <p style="font-size: 40px;font-weight: 600;font-family:sans-serif;">Welcome to Path Finder</p>
+        </div>
+        <div class="text">
+            <h1>Find the right direction for your goals and potential</h1>
+            <p>
+                Choosing your next step doesn't have to feel overwhelming. 
+                Create your account to discover what you do best, explore new possibilities, 
+                and design a future that truly fits you.
+            </p>
+            <button id="start">Get Started</button>
+        </div> 
+        <div id="login">
+            <p>Login</p>
+            <input type="text" placeholder="Name" required><br>
+            <br>
+            <input type="number" placeholder="+91 |Phone Number" required><br>
+            <br>
+            <input type="email"  placeholder="Email" required><br>
+            <br>
+            <input type="password" placeholder="Password" required><br>
+            <br>
+            <input  type="submit" id="loginbutton">
+        </div>
+        <script src="javascript.js"></script>
+    </body>
+</html>
