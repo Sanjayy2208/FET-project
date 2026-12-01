@@ -3,6 +3,9 @@
     <head>
         <title>welcome</title>
         <style>
+            html{
+                scroll-behavior: smooth;
+            }
             #topbar{
                 display : flex;
                 flex-direction: row;
@@ -12,14 +15,16 @@
                 background-color: rgb(81, 199, 183);
                 box-shadow: 3px;
                 position: fixed;
+                top: 5px;
                 height : 6%;
                 width : 98%;
                 gap : 4px;
                 border-radius: 20px;
+                z-index: 10;
             }
             button{
-                width: 150px;
-                height: 45px;
+                width: 180px;
+                height: 40px;
                 border-radius: 4px;
                 background-color: rgb(86, 118, 113);
                 color: aliceblue;
@@ -58,13 +63,63 @@
                 color : white;
             }
             #class{
-                position : fixed;
-                top : 20%;
-                left : 30%;
+                margin-left: 30%;
+                padding-top: 7%;
                 color : white;
                 font-family: Plus Jakarta Sans;
                 font-size: 30px;
                 max-width: 650px;
+            }
+            #sidebar{
+                display:flex;
+                flex-direction: column;
+                position: fixed;
+                border: 2px solid black;
+                padding:30px;
+                padding-top: 50px;
+                top:10%;
+                gap:15px;
+                height: 550px;
+            }
+            #content{
+                color : white;
+                font-family: Plus Jakarta Sans;
+                max-width: 650px;
+                display:flex;
+                justify-content: center;
+                gap:15px;
+                margin-bottom: 30px;
+            }
+            #box1{
+                border:1px solid;
+                border-radius: 5px;
+                background-color: rgb(81, 199, 183);
+                color:black;
+                font-size: 18px;
+                padding:15px;
+                width : 280px;
+                min-height : 180px;
+                font-family:sans-serif ;
+                border-color: rgb(0, 6, 6);
+                text-align: left;
+            }
+            #box2{
+                border:1px solid;
+                border-radius: 5px;
+                background-color: rgb(81, 199, 183);
+                color:black;
+                font-size: 18px;
+                padding:15px;
+                width : 280px;
+                min-height : 180px;
+                font-family:sans-serif ;
+                border-color: rgb(0, 6, 6);
+                text-align: left;
+            }
+            #home, #career, #colleges, #departments, #exams, #scholarships{
+                scroll-margin-top: 90px;
+                padding-top: 10px;
+                padding-bottom: 20px;
             }
         </style>
     </head>
@@ -74,17 +129,185 @@
             <button id="profile">p</button>
             <div id="path">Path Finder</div>
         </div>
+
         <div id="class">
-            <center>
-            <p>Find Your Path. Build Your Future.</p>
-            <h5 style="font-family: Inter;">Confused about what comes after school or college? Explore career streams, compare top colleges, 
-                and discover high-growth job roles tailored to your interests.</h5>
-            </center>
+            <!-- 1. HOME SECTION -->
+            <div id="home">
+                <center>
+                    <p>Find Your Path. Build Your Future.</p>
+                    <h5 style="font-family: Inter;">Confused about what comes after school or college? Explore career streams, compare top colleges, 
+                        and discover high-growth job roles tailored to your interests.</h5>
+                </center>
+                <div id="content">
+                    <div id="box1">
+                        <center><p><b>Trending Career Options</b></p></center>
+                        <ol>
+                            <li>Software Developer</li>
+                            <li>Cloud Computing</li>
+                            <li>Business Analyst</li>
+                        </ol>
+                    </div>
+                    <div id="box2">
+                        <center><p><b>Quick Start Guide</b></p></center>
+                        <ul>
+                            <li>Choose your stream after 12th</li>
+                            <li>Check top entrance exams</li>
+                            <li>Compare colleges &amp; scholarships</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- 2. CAREER PATH SECTION -->
+            <div id="career">
+                <center>
+                    <p>Explore Top Career Paths</p>
+                    <h5 style="font-family: Inter;">Discover high-demand career tracks across technology, business, and core engineering.</h5>
+                </center>
+                <div id="content">
+                    <div id="box1">
+                        <center><p><b>Tech &amp; Business Roles</b></p></center>
+                        <ol>
+                            <li>Full Stack Java Developer</li>
+                            <li>Cloud &amp; DevOps Architect</li>
+                            <li>Business &amp; Data Analyst</li>
+                        </ol>
+                    </div>
+                    <div id="box2">
+                        <center><p><b>Core &amp; Non-Tech Roles</b></p></center>
+                        <ol>
+                            <li>Doctor / Surgeon (MBBS)</li>
+                            <li>Chartered Accountant (CA)</li>
+                            <li>Civil Services (UPSC)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- 3. COLLEGES SECTION -->
+            <div id="colleges">
+                <center>
+                    <p>Top Ranked Colleges</p>
+                    <h5 style="font-family: Inter;">Compare leading engineering, medical, and arts institutions across India.</h5>
+                </center>
+                <div id="content">
+                    <div id="box1">
+                        <center><p><b>Top Engineering Colleges</b></p></center>
+                        <ol>
+                            <li>IIT Madras - Chennai</li>
+                            <li>NIT Trichy - Tiruchirappalli</li>
+                            <li>Anna University (CEG) - Chennai</li>
+                            <li>Sri Eshwar College of Engineering - Coimbatore</li>
+                        </ol>
+                    </div>
+                    <div id="box2">
+                        <center><p><b>Medical &amp; Commerce Colleges</b></p></center>
+                        <ol>
+                            <li>AIIMS - New Delhi</li>
+                            <li>CMC - Vellore</li>
+                            <li>SRCC - New Delhi</li>
+                            <li>Loyola College - Chennai</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- 4. DEPARTMENTS SECTION -->
+            <div id="departments">
+                <center>
+                    <p>Popular Departments</p>
+                    <h5 style="font-family: Inter;">Understand what each branch teaches and the job opportunities it unlocks.</h5>
+                </center>
+                <div id="content">
+                    <div id="box1">
+                        <center><p><b>Computer &amp; Tech Branches</b></p></center>
+                        <ul>
+                            <li><b>CSBS:</b> Computer Science &amp; Business Systems</li>
+                            <li><b>CSE:</b> Computer Science &amp; Engineering</li>
+                            <li><b>AI &amp; DS:</b> Artificial Intelligence &amp; Data Science</li>
+                        </ul>
+                    </div>
+                    <div id="box2">
+                        <center><p><b>Core &amp; Circuit Branches</b></p></center>
+                        <ul>
+                            <li><b>ECE:</b> Electronics &amp; Communication</li>
+                            <li><b>EEE:</b> Electrical &amp; Electronics</li>
+                            <li><b>MECH:</b> Mechanical Engineering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- 5. ENTRANCE EXAMS SECTION -->
+            <div id="exams">
+                <center>
+                    <p>National &amp; State Entrance Exams</p>
+                    <h5 style="font-family: Inter;">Key entrance tests and counseling processes required after 12th grade.</h5>
+                </center>
+                <div id="content">
+                    <div id="box1">
+                        <center><p><b>Engineering &amp; Medical</b></p></center>
+                        <ol>
+                            <li><b>JEE Main &amp; Advanced:</b> IITs &amp; NITs</li>
+                            <li><b>TNEA Counseling:</b> 12th Cutoff (Tamil Nadu)</li>
+                            <li><b>NEET UG:</b> MBBS &amp; Medical Courses</li>
+                        </ol>
+                    </div>
+                    <div id="box2">
+                        <center><p><b>Management &amp; General</b></p></center>
+                        <ol>
+                            <li><b>CUET UG:</b> Central Universities</li>
+                            <li><b>CLAT:</b> National Law Universities</li>
+                            <li><b>GATE:</b> Postgraduate Engineering</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- 6. SCHOLARSHIPS & FINANCIAL AID SECTION -->
+            <div id="scholarships">
+                <center>
+                    <p>Scholarships &amp; Financial Aid</p>
+                    <h5 style="font-family: Inter;">Financial support schemes to help fund your higher education.</h5>
+                </center>
+                <div id="content">
+                    <div id="box1">
+                        <center><p><b>Government Scholarships</b></p></center>
+                        <ul>
+                            <li><b>First Graduate Scholarship:</b> Tuition fee concession</li>
+                            <li><b>NSP Portal:</b> Central merit &amp; means schemes</li>
+                            <li><b>Post-Matric Scholarship:</b> State financial aid</li>
+                        </ul>
+                    </div>
+                    <div id="box2">
+                        <center><p><b>Private &amp; Merit Aid</b></p></center>
+                        <ul>
+                            <li><b>Reliance Foundation:</b> Up to Rs. 2 Lakhs for UG</li>
+                            <li><b>Tata Trusts:</b> Engineering &amp; Medical grants</li>
+                            <li><b>Vidya Lakshmi Portal:</b> Education loans</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <div>
-            
+
+        <div id="sidebar" style="background-color: rgb(81, 199, 183);">
+            <button onclick="location.href='#home'">Home</button>
+            <button onclick="location.href='#career'">Career Path</button>
+            <button onclick="location.href='#colleges'">Colleges</button>
+            <button onclick="location.href='#departments'">Departments</button>
+            <button onclick="location.href='#exams'">Entrance Exams</button>
+            <button onclick="location.href='#scholarships'">Scholarships &amp; Financial Aid</button>
         </div>
-        
     </body>
 </html>
