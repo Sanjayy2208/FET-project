@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Home - Path Finder</title>
+        <style>
+            .text {
+                margin-top: 200px; 
+                margin-left: 30px; 
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            p {
+                font-size: 20px;
+                max-width: 650px;
+                line-height: 1.5;
+            }
+            button {
+                width: 150px;
+                height: 40px;
+                margin-left: 35px;
+                cursor: pointer;
+                background-color: rgb(106, 176, 175);
+                color: black;
+                font-weight: bold;
+                border: 1px solid black;
+                border-radius: 6px;
+            }
+            button:hover {
+                background-color: rgb(245, 168, 154);
+                color: black;
+                border-radius: 10px;
+            }
+            #login {
+                display: none;
+                border: 2px solid black;
+                width: fit-content;
+                height: fit-content;
+                padding: 20px;
+                background-color: rgb(255, 242, 165);
+                color: black;
+                border-radius: 8px;
+                position: fixed;
+                top: 28%;
+                left: 60%;
+            }
+            input {
+                width: 300px;
+                height: 30px;
+                border: 1px solid black;
+                border-radius: 5px;
+                padding-left: 8px;
+                background-color: rgb(255, 239, 210);
+            }
+            input:hover {
+                background-color: rgb(245, 168, 154);
+            }
+            #loginbutton {
+                background-color: rgb(106, 176, 175);
+                color: black;
+                cursor: pointer;
+                font-weight: bold;
+            }
+            #loginbutton:hover {
+                background-color: rgb(245, 168, 154);
+                color: black;
+            }
+            #welcome {
+                position: fixed;
+                top: 5%;
+                left: 35%;
+                color: rgb(106, 176, 175);
+            }
+        </style>
+    </head>
+    <body style="background-color: rgb(255, 239, 210); color: rgb(30, 45, 45);">
+        <div id="welcome">
+            <p style="font-size: 40px; font-weight: 600; font-family: sans-serif;">Welcome to Path Finder</p>
+        </div>
+        <div class="text">
+            <h1>Find the right direction for your goals and potential</h1>
+            <p>
+                Choosing your next step doesn't have to feel overwhelming. 
+                Create your account to discover what you do best, explore new possibilities, 
+                and design a future that truly fits you.
+            </p>
+            <button id="start">Get Started</button>
+        </div> 
+        <div id="login">
+            <p><b>Login</b></p>
+            <input type="text" placeholder="Name" required><br>
+            <br>
+            <input type="number" placeholder="+91 | Phone Number" required><br>
+            <br>
+            <input type="email" placeholder="Email" required><br>
+            <br>
+            <input type="password" placeholder="Password" required><br>
+            <br>
+            <input type="submit" id="loginbutton" value="Continue">
+        </div>
+        <script src="javascriptcarrer.js"></script>
+    </body>
+</html>
