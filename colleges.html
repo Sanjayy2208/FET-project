@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Top Colleges - Path Finder</title>
+        <style>
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                background-color: rgb(255, 239, 210);
+                color: rgb(30, 45, 45);
+                font-family: sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+            #topbar {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                border: 1px solid black;
+                padding: 5px 20px;
+                background-color: rgb(106, 176, 175);
+                position: fixed;
+                top: 5px;
+                left: 1%;
+                height: 45px;
+                width: 95%;
+                border-radius: 20px;
+                z-index: 10;
+            }
+            #path {
+                color: rgb(30, 45, 45);
+                font-size: 28px;
+                font-weight: 700;
+            }
+            button {
+                width: 170px;
+                height: 40px;
+                border-radius: 6px;
+                background-color: rgb(106, 176, 175);
+                color: black;
+                font-weight: bold;
+                border: 1px solid black;
+                cursor: pointer;
+                font-size: 15px;
+            }
+            button:hover {
+                background-color: rgb(245, 168, 154);
+                color: black;
+                border-radius: 10px;
+            }
+            #topbar button {
+                background-color: rgb(255, 239, 210);
+            }
+            #topbar button:hover {
+                background-color: rgb(245, 168, 154);
+            }
+            #main_area {
+                padding-top: 90px;
+                padding-bottom: 50px;
+                max-width: 950px;
+                margin: auto;
+            }
+            .row {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+            .domain_card {
+                border: 2px solid black;
+                border-radius: 10px;
+                background-color: rgb(255, 242, 165);
+                color: black;
+                width: 280px;
+                padding: 15px;
+                text-align: center;
+                cursor: pointer;
+            }
+            .domain_card:hover {
+                background-color: rgb(245, 168, 154);
+            }
+            .domain_card img {
+                width: 100%;
+                height: 140px;
+                border-radius: 6px;
+                border: 1px solid black;
+            }
+            #details_box {
+                display: none;
+                border: 2px solid black;
+                border-radius: 10px;
+                background-color: rgb(255, 242, 165);
+                color: black;
+                padding: 25px;
+                margin: 30px auto;
+                max-width: 860px;
+                font-size: 18px;
+            }
+            #courses {
+                scroll-margin-top: 80px;
+                border: 2px solid black;
+                border-radius: 10px;
+                background-color: rgb(106, 176, 175);
+                color: rgb(30, 45, 45);
+                padding: 25px;
+                margin: 30px auto;
+                max-width: 860px;
+            }
+            .course_box {
+                border: 1px solid black;
+                border-radius: 8px;
+                background-color: rgb(255, 242, 165);
+                color: black;
+                padding: 15px;
+                width: 250px;
+                text-align: center;
+            }
+</style>
+    </head>
+    <body>
+        <div id="topbar">
+            <div id="path">Path Finder</div>
+            <button onclick="location.href='carrerhomepage.html'">Back to Home</button>
+        </div>
+
+        <div id="main_area">
+            <center>
+                <h1>Explore Top Ranked Colleges</h1>
+                <p>Click on any college card below to view entrance requirements, fees, and placement details.</p>
+            </center>
+
+            <div class="row">
+                <div class="domain_card" onclick="showCollege('iitm')">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=400" alt="IIT Madras">
+                    <h3>1. IIT Madras</h3>
+                    <p>Premier national engineering institute located in Chennai, Tamil Nadu.</p>
+                </div>
+
+                <div class="domain_card" onclick="showCollege('nitt')">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400" alt="NIT Trichy">
+                    <h3>2. NIT Tiruchirappalli</h3>
+                    <p>Top-ranked National Institute of Technology known for core &amp; tech placements.</p>
+                </div>
+
+                <div class="domain_card" onclick="showCollege('ceg')">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400" alt="Anna University CEG">
+                    <h3>3. Anna University (CEG)</h3>
+                    <p>Historic state engineering campus in Chennai admitting via TNEA counseling.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="domain_card" onclick="showCollege('sece')">
+                    <img src="https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=400" alt="Sri Eshwar">
+                    <h3>4. Sri Eshwar College</h3>
+                    <p>Autonomous engineering college in Coimbatore with strong industry training.</p>
+                </div>
+
+                <div class="domain_card" onclick="showCollege('aiims')">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=400" alt="AIIMS Delhi">
+                    <h3>5. AIIMS New Delhi</h3>
+                    <p>India's top medical institution for MBBS and healthcare research.</p>
+                </div>
+
+                <div class="domain_card" onclick="showCollege('srcc')">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400" alt="SRCC">
+                    <h3>6. SRCC New Delhi</h3>
+                    <p>Leading commerce and economics college under Delhi University.</p>
+                </div>
+            </div>
+
+            <div id="details_box">
+                <center><h2 id="d_title">College Name</h2></center>
+                <hr>
+                <p><b>Average Placement Package:</b> <span id="d_salary"></span></p>
+                <p><b>Course Duration:</b> <span id="d_days"></span></p>
+                <p><b>Entrance Exam &amp; Eligibility:</b> <span id="d_skills"></span></p>
+                <p><b>Popular Programs Offered:</b> <span id="d_roles"></span></p>
+                <br>
+                <center>
+                    <button onclick="location.href='#courses'">View Admission &amp; Prep Links</button>
+                </center>
+            </div>
+
+            <hr>
+
+            <div id="courses">
+                <center>
+                    <h2>Admission Portals &amp; Prep Resources</h2>
+                    <p>Direct portals and preparation tracks for your selected institution.</p>
+                </center>
+                <div class="row">
+                    <div class="course_box">
+                        <h3>Resource 1</h3>
+                        <p id="c_name1">Select a college above to see details</p>
+                        <a id="c_link1" href="#courses" target="_blank"><button>Visit Portal</button></a>
+                    </div>
+                    <div class="course_box">
+                        <h3>Resource 2</h3>
+                        <p id="c_name2">Select a college above to see details</p>
+                        <a id="c_link2" href="#courses" target="_blank"><button>Visit Portal</button></a>
+                    </div>
+                    <div class="course_box">
+                        <h3>Resource 3</h3>
+                        <p id="c_name3">Select a college above to see details</p>
+                        <a id="c_link3" href="#courses" target="_blank"><button>Visit Portal</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="javascriptcarrer.js"></script>
+    </body>
+</html>

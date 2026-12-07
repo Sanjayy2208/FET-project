@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Engineering Departments - Path Finder</title>
+        <style>
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                background-color: rgb(255, 239, 210);
+                color: rgb(30, 45, 45);
+                font-family: sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+            #topbar {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                border: 1px solid black;
+                padding: 5px 20px;
+                background-color: rgb(106, 176, 175);
+                position: fixed;
+                top: 5px;
+                left: 1%;
+                height: 45px;
+                width: 95%;
+                border-radius: 20px;
+                z-index: 10;
+            }
+            #path {
+                color: rgb(30, 45, 45);
+                font-size: 28px;
+                font-weight: 700;
+            }
+            button {
+                width: 170px;
+                height: 40px;
+                border-radius: 6px;
+                background-color: rgb(106, 176, 175);
+                color: black;
+                font-weight: bold;
+                border: 1px solid black;
+                cursor: pointer;
+                font-size: 15px;
+            }
+            button:hover {
+                background-color: rgb(245, 168, 154);
+                color: black;
+                border-radius: 10px;
+            }
+            #topbar button {
+                background-color: rgb(255, 239, 210);
+            }
+            #topbar button:hover {
+                background-color: rgb(245, 168, 154);
+            }
+            #main_area {
+                padding-top: 90px;
+                padding-bottom: 50px;
+                max-width: 950px;
+                margin: auto;
+            }
+            .row {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+            .domain_card {
+                border: 2px solid black;
+                border-radius: 10px;
+                background-color: rgb(255, 242, 165);
+                color: black;
+                width: 280px;
+                padding: 15px;
+                text-align: center;
+                cursor: pointer;
+            }
+            .domain_card:hover {
+                background-color: rgb(245, 168, 154);
+            }
+            .domain_card img {
+                width: 100%;
+                height: 140px;
+                border-radius: 6px;
+                border: 1px solid black;
+            }
+            #details_box {
+                display: none;
+                border: 2px solid black;
+                border-radius: 10px;
+                background-color: rgb(255, 242, 165);
+                color: black;
+                padding: 25px;
+                margin: 30px auto;
+                max-width: 860px;
+                font-size: 18px;
+            }
+            #courses {
+                scroll-margin-top: 80px;
+                border: 2px solid black;
+                border-radius: 10px;
+                background-color: rgb(106, 176, 175);
+                color: rgb(30, 45, 45);
+                padding: 25px;
+                margin: 30px auto;
+                max-width: 860px;
+            }
+            .course_box {
+                border: 1px solid black;
+                border-radius: 8px;
+                background-color: rgb(255, 242, 165);
+                color: black;
+                padding: 15px;
+                width: 250px;
+                text-align: center;
+            }
+</style>
+    </head>
+    <body>
+        <div id="topbar">
+            <div id="path">Path Finder</div>
+            <button onclick="location.href='carrerhomepage.html'">Back to Home</button>
+        </div>
+
+        <div id="main_area">
+            <center>
+                <h1>Explore College Departments</h1>
+                <p>Click on any department card below to view core subjects, career scope, and starter courses.</p>
+            </center>
+
+            <div class="row">
+                <div class="domain_card" onclick="showDepartment('csbs')">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400" alt="CSBS">
+                    <h3>1. CSBS (CS &amp; Business)</h3>
+                    <p>Combines core computer science with management, finance, and analytics.</p>
+                </div>
+
+                <div class="domain_card" onclick="showDepartment('cse')">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="CSE">
+                    <h3>2. CSE (Computer Science)</h3>
+                    <p>Focuses on algorithms, operating systems, databases, and software engineering.</p>
+                </div>
+
+                <div class="domain_card" onclick="showDepartment('aids')">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400" alt="AI and DS">
+                    <h3>3. AI &amp; Data Science</h3>
+                    <p>Specializes in machine learning, big data processing, and intelligent systems.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="domain_card" onclick="showDepartment('ece')">
+                    <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400" alt="ECE">
+                    <h3>4. ECE (Electronics &amp; Comm.)</h3>
+                    <p>Covers embedded systems, VLSI chip design, wireless networks, and IoT.</p>
+                </div>
+
+                <div class="domain_card" onclick="showDepartment('eee')">
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400" alt="EEE">
+                    <h3>5. EEE (Electrical &amp; Electronics)</h3>
+                    <p>Focuses on power systems, electric vehicles, control systems, and renewable energy.</p>
+                </div>
+
+                <div class="domain_card" onclick="showDepartment('mech')">
+                    <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?w=400" alt="Mechanical">
+                    <h3>6. Mechanical Engineering</h3>
+                    <p>Covers robotics, CAD/CAM manufacturing, thermodynamics, and automotive design.</p>
+                </div>
+            </div>
+
+            <div id="details_box">
+                <center><h2 id="d_title">Department Title</h2></center>
+                <hr>
+                <p><b>Average Starting Salary:</b> <span id="d_salary"></span></p>
+                <p><b>Degree Duration:</b> <span id="d_days"></span></p>
+                <p><b>Key Subjects Taught:</b> <span id="d_skills"></span></p>
+                <p><b>Career Opportunities:</b> <span id="d_roles"></span></p>
+                <br>
+                <center>
+                    <button onclick="location.href='#courses'">View Foundation Courses</button>
+                </center>
+            </div>
+
+            <hr>
+
+            <div id="courses">
+                <center>
+                    <h2>Recommended Department Courses</h2>
+                    <p>Build a strong foundation in your chosen branch with these certified programs.</p>
+                </center>
+                <div class="row">
+                    <div class="course_box">
+                        <h3>Foundation 1</h3>
+                        <p id="c_name1">Select a department above to see course</p>
+                        <a id="c_link1" href="#courses" target="_blank"><button>Start Course</button></a>
+                    </div>
+                    <div class="course_box">
+                        <h3>Foundation 2</h3>
+                        <p id="c_name2">Select a department above to see course</p>
+                        <a id="c_link2" href="#courses" target="_blank"><button>Start Course</button></a>
+                    </div>
+                    <div class="course_box">
+                        <h3>Foundation 3</h3>
+                        <p id="c_name3">Select a department above to see course</p>
+                        <a id="c_link3" href="#courses" target="_blank"><button>Start Course</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="javascriptcarrer.js"></script>
+    </body>
+</html>
